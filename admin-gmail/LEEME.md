@@ -20,7 +20,7 @@ El panel no se publica en GitHub Pages ni tiene enlace desde la web de clientes.
 2. En la hoja, abre **Extensiones → Apps Script**.
 3. Reemplaza el contenido de `Código.gs` con `Code.gs` y crea un archivo HTML llamado exactamente `Index`, pegando `Index.html`.
 4. Guarda. Ejecuta `setup` desde el editor y acepta los permisos de Google Sheets y Drive. La función crea las pestañas de clientes, atenciones, fotos y registro, y una carpeta privada para las fotos.
-5. **Implementar → Nueva implementación → Aplicación web**. Elige **Ejecutar como: Yo** y **Quién tiene acceso: Solo yo**. Abre la URL `/exec` con la cuenta propietaria y guárdala como marcador privado. No la añadas a la web pública ni la compartas.
+5. **Implementar → Nueva implementación → Aplicación web**. Elige **Ejecutar como: Usuario que accede a la aplicación web** y **Quién tiene acceso: Solo yo**. Esto permite validar la cuenta de Luis y mantiene el panel privado. Abre la URL `/exec` con la cuenta propietaria y guárdala como marcador privado. No la añadas a la web pública ni la compartas.
 6. La primera autorización la debe completar Luis en su propia cuenta de Google. No compartas la contraseña por chat.
 
 En cada ficha se guardan nombre, teléfono, correo opcional, última atención y próxima cita aproximada. El formulario de atención permite anotar servicio, detalle y sugerencia de próxima visita; Luis la ingresa manualmente. Las reservas de Calendar aparecen en el calendario, pero no se copian automáticamente a la hoja: registra al cliente en el panel cuando corresponda. Las fotos JPG, PNG o WEBP se guardan en la carpeta privada de Drive del cliente (máximo 8 MB); no se hacen públicas.

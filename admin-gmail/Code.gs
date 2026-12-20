@@ -6,6 +6,7 @@ const SHEETS = {
 };
 
 const ROOT_FOLDER_NAME = 'Luis Barber - Fotos de clientes';
+const SPREADSHEET_ID_PROPERTY = 'SPREADSHEET_ID';
 const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const CLIENT_FIELDS = ['nombre', 'telefono', 'email', 'proximaCitaAprox'];
@@ -13,6 +14,7 @@ const ATTENTION_FIELDS = ['fecha', 'servicio', 'detalle', 'proximaCitaAprox', 'n
 
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('Ejecuta setup desde la hoja de cálculo de Luis.');
   Object.keys(SHEETS).forEach(function (name) {
     const sh = ss.getSheetByName(name) || ss.insertSheet(name);
     const headers = SHEETS[name];
@@ -24,6 +26,7 @@ function setup() {
   const email = Session.getEffectiveUser().getEmail();
   if (!email) throw new Error('No se pudo identificar la cuenta de Google. Ejecuta setup desde la cuenta de Luis.');
   const props = PropertiesService.getScriptProperties();
+  props.setProperty(SPREADSHEET_ID_PROPERTY, ss.getId());
   if (!props.getProperty('ADMIN_EMAILS')) props.setProperty('ADMIN_EMAILS', email.toLowerCase());
   if (!props.getProperty('ROOT_FOLDER_ID')) {
     props.setProperty('ROOT_FOLDER_ID', DriveApp.createFolder(ROOT_FOLDER_NAME).getId());
@@ -179,7 +182,9 @@ function assertAdmin_() {
 }
 
 function sheet_(name) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  const spreadsheetId = PropertiesService.getScriptProperties().getProperty(SPREADSHEET_ID_PROPERTY);
+  if (!spreadsheetId) throw new Error('Falta el identificador de la hoja. Ejecuta setup desde Apps Script.');
+  const sh = SpreadsheetApp.openById(spreadsheetId).getSheetByName(name);
   if (!sh) throw new Error('Falta la hoja "' + name + '". Ejecuta setup desde Apps Script.');
   return sh;
 }
