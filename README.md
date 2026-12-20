@@ -14,7 +14,7 @@ Sitio web estático de Luis Barber. Incluye galería de cortes, precios y reserv
    git push -u origin main
    ```
 
-4. En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** como origen de publicación.
+4. El flujo configura GitHub Pages para publicar con **GitHub Actions**. Si la página no se habilita automáticamente, abre **Settings → Pages** y selecciona **GitHub Actions** como origen.
 5. Ve a **Actions** y espera a que termine el flujo **Publicar sitio en GitHub Pages**. Las siguientes actualizaciones en `main` se publican automáticamente.
 6. La dirección será `https://luisbarberchop1997-boop.github.io/luisbarber/`.
 
