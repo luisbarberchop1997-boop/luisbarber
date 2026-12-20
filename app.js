@@ -1,12 +1,13 @@
 // ===== Configuración (edita aquí) =====
 const WHATSAPP = '51903404152'; // código de país + número
+const CALENDAR_BOOKING_URL = 'https://calendar.app.google/ihG14SafprjF8eAs7'; // Enlace público de reservas de Luis.
 const SERVICES = [
   { id: 'clasico', name: 'Corte clásico', price: 25, desc: 'El de siempre, limpio y prolijo, con acabado a navaja en los bordes.' },
-  { id: 'corte', name: 'Corte', price: 30, desc: 'Fade, crop o el estilo que traigas en foto. Lo adaptamos a tu cabeza.' },
+  { id: 'corte', name: 'Corte', price: 30, desc: 'Fade, crop o el estilo que traigas en foto. Lo adaptamos a ti.' },
   { id: 'barba', name: 'Corte + barba', price: 40, desc: 'Corte completo y barba perfilada con máquina y navaja.' },
   { id: 'full', name: 'Corte + barba + mascarilla negra', price: 50, desc: 'El servicio completo: corte, barba y mascarilla negra para la piel.', featured: true },
 ];
-const HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; // 10 a. m. – 8 p. m.
+const HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; // Inicios cada hora; la última cita puede terminar a las 9 p. m.
 const DAYS_AHEAD = 14;
 const CLOSED_WEEKDAYS = []; // p. ej. [0] para cerrar los domingos
 
@@ -20,6 +21,28 @@ const fmtLong = (d) => d.toLocaleDateString('es-PE', { weekday: 'long', day: 'nu
 
 // Enlaces de WhatsApp
 document.querySelectorAll('.wa-link').forEach((a) => (a.href = waUrl('Hola Luis, quiero hacer una consulta.')));
+
+const calendarPlaceholder = $('#calendarBookingPlaceholder');
+const calendarFrame = $('#calendarBookingFrame');
+const calendarOpenLink = $('#calendarBookingLink');
+if (CALENDAR_BOOKING_URL) {
+  try {
+    const bookingUrl = new URL(CALENDAR_BOOKING_URL);
+    if (bookingUrl.protocol !== 'https:' || !['calendar.google.com', 'calendar.app.google'].includes(bookingUrl.hostname)) {
+      throw new Error('El enlace debe ser una URL segura de Google Calendar.');
+    }
+    calendarOpenLink.href = bookingUrl.href;
+    calendarOpenLink.textContent = 'Reservar en Google Calendar';
+    calendarOpenLink.hidden = false;
+    calendarPlaceholder.hidden = true;
+    if (bookingUrl.hostname === 'calendar.google.com' && /\/embed\/?$/.test(bookingUrl.pathname)) {
+      calendarFrame.src = bookingUrl.href;
+      calendarFrame.hidden = false;
+    }
+  } catch (error) {
+    calendarPlaceholder.textContent = 'No se pudo cargar el enlace de Google Calendar. Escríbele a Luis por WhatsApp.';
+  }
+}
 
 // Menú móvil
 const menuBtn = $('#menuBtn'), links = $('#links');
@@ -112,12 +135,13 @@ $('#bookForm').addEventListener('submit', (e) => {
   if (phone.replace(/\D/g, '').length < 9) return (err.textContent = 'Escribe un número de WhatsApp válido.'), $('#fPhone').focus();
   err.textContent = '';
   const s = SERVICES.find((x) => x.id === state.svc);
-  const msg = `Hola Luis, quiero reservar una cita 💈\n\n` +
+  const msg = `Hola Luis, quiero solicitar una cita 💈\n\n` +
     `• Servicio: ${s.name} (S/${s.price})\n` +
     `• Día: ${fmtLong(days[state.day])}\n` +
     `• Hora: ${fmtHour(state.hour)}\n` +
     `• Nombre: ${name}\n` +
-    `• WhatsApp: ${phone}` + (note ? `\n• Nota: ${note}` : '');
+    `• WhatsApp: ${phone}` + (note ? `\n• Nota: ${note}` : '') +
+    `\n\nEntiendo que Luis debe confirmar la disponibilidad por este medio.`;
   window.open(waUrl(msg), '_blank', 'noopener');
 });
 

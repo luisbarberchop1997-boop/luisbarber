@@ -1,13 +1,6 @@
 // Generado a partir de la carpeta images/. Categorías: fade=Fade, texturizado=Texturizado, crop=Crop, ninos=Niños, trenzas=Trenzas y largo
 window.GALLERY = [
 {
-"src": "img/galeria/corte-01.webp",
-"thumb": "img/galeria/corte-01-sm.webp",
-"w": 1200,
-"h": 1600,
-"cat": "fade"
-},
-{
 "src": "img/galeria/corte-02.webp",
 "thumb": "img/galeria/corte-02-sm.webp",
 "w": 1200,
@@ -432,6 +425,13 @@ window.GALLERY = [
 "thumb": "img/galeria/corte-62-sm.webp",
 "w": 960,
 "h": 1280,
+"cat": "fade"
+},
+{
+"src": "img/galeria/corte-01.webp",
+"thumb": "img/galeria/corte-01-sm.webp",
+"w": 1200,
+"h": 1600,
 "cat": "fade"
 }
 ];

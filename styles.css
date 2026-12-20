@@ -113,6 +113,14 @@ h2{font-size:clamp(2.6rem,5vw,4rem);text-transform:uppercase}
 .price.featured{border-color:var(--gold);background:linear-gradient(160deg,#251c10,var(--card))}
 
 /* booking */
+.calendar-booking{margin:0 0 1.5rem;padding:1.5rem;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.calendar-booking h3{margin:0 0 .5rem;color:var(--gold);font-size:1.3rem}
+.calendar-booking p{color:var(--muted)}
+.calendar-booking iframe{display:block;width:100%;height:720px;border:0;border-radius:10px;background:#fff}
+.calendar-booking iframe[hidden],.calendar-open[hidden]{display:none}
+.calendar-open{display:inline-flex;margin-top:.5rem}
+.calendar-placeholder{padding:1rem;border:1px dashed var(--line);border-radius:10px}
+.booking-intro{margin:0 0 1rem;color:var(--muted)}
 .booking{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start}
 .steps{display:flex;flex-direction:column;gap:1.6rem}
 .steps,.summary{min-width:0}

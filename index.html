@@ -56,7 +56,7 @@
         </ul>
       </div>
       <figure class="hero-photo">
-        <img src="img/luis-hero.webp" alt="Luis, tu barbero, con su máquina de cortar" width="1000" height="1250">
+        <img src="img/galeria/corte-42.webp" alt="Corte texturizado con fade realizado en Luis Barber" width="960" height="1280">
       </figure>
     </div>
   </section>
@@ -65,13 +65,13 @@
   <section class="sec grid-bg" id="barbero">
     <div class="wrap two">
       <figure class="portrait">
-        <img src="img/luis-retrato.webp" alt="Retrato de Luis con la máquina de cortar en la mano" loading="lazy" width="700" height="875">
+        <img src="img/luis-trabajando.webp" alt="Luis trabajando con tijeras en su barbería" loading="lazy" width="768" height="960">
         <figcaption>Luis · Tu barbero</figcaption>
       </figure>
       <div>
         <p class="kicker">Luis · Tu barbero</p>
         <h2>Conoce a tu barbero</h2>
-        <p>Él es Luis, el barbero detrás de cada corte de la casa. Trae la foto del estilo que quieres — fade, clásico o crop — y lo adaptamos a tu cabeza, con la barba perfilada y el acabado a navaja en los bordes.</p>
+        <p>Él es Luis, el barbero detrás de cada corte de la casa. Trae la foto del estilo que quieres — fade, clásico o crop — y lo adaptamos a ti, con la barba perfilada y el acabado a navaja en los bordes.</p>
         <p>Agenda tu horario en esta página o escríbele directo por WhatsApp al <b>903 404 152</b>.</p>
         <div class="cta">
           <a href="#agenda" class="btn btn-gold">Agendar con Luis</a>
@@ -112,6 +112,14 @@
   <section class="sec" id="agenda">
     <div class="wrap">
       <div class="sec-head"><h2>Agenda tu cita</h2></div>
+      <div class="calendar-booking">
+        <h3>Reserva y confirma tu cita en Google Calendar</h3>
+        <p>Elige un espacio disponible; al confirmar, la cita se agrega al calendario de Luis y recibirás la confirmación de Google.</p>
+        <p class="calendar-placeholder" id="calendarBookingPlaceholder" role="status">La agenda de Google Calendar aún no está configurada. Por ahora puedes solicitar un horario por WhatsApp; Luis confirmará la disponibilidad.</p>
+        <iframe id="calendarBookingFrame" title="Agenda de citas de Luis Barber en Google Calendar" loading="lazy" hidden></iframe>
+        <a class="btn btn-gold calendar-open" id="calendarBookingLink" href="#" target="_blank" rel="noopener" hidden>Reservar en Google Calendar</a>
+      </div>
+      <p class="booking-intro">¿Prefieres coordinar por WhatsApp? El horario que elijas abajo es una solicitud y queda pendiente hasta que Luis lo confirme.</p>
       <div class="booking">
         <form id="bookForm" class="steps" novalidate>
           <fieldset>
@@ -132,7 +140,7 @@
             <label>WhatsApp<input id="fPhone" type="tel" required autocomplete="tel" inputmode="tel"></label>
             <label>Nota para Luis (opcional)<textarea id="fNote" rows="2"></textarea></label>
             <p class="err" id="err" role="alert"></p>
-            <button class="btn btn-gold btn-block" type="submit">Confirmar mi cita por WhatsApp</button>
+            <button class="btn btn-gold btn-block" type="submit">Solicitar horario por WhatsApp</button>
           </fieldset>
         </form>
         <aside class="summary">
@@ -143,7 +151,7 @@
             <dt>Hora</dt><dd id="sHour">Por elegir</dd>
             <dt>Precio</dt><dd id="sPrice" class="gold">—</dd>
           </dl>
-          <p class="small">Al confirmar se abre WhatsApp con tu reserva lista para enviarla a Luis. Si necesitas cambiar tu horario, escríbenos y lo movemos.</p>
+          <p class="small">WhatsApp prepara un mensaje para Luis; debes enviarlo y esperar su confirmación. Las solicitudes por WhatsApp se agregan manualmente al calendario.</p>
         </aside>
       </div>
     </div>

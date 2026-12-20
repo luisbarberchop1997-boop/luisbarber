@@ -1,6 +1,6 @@
 # Luis Barber
 
-Sitio web estático de Luis Barber. Incluye galería de cortes, precios y reservas que se envían a WhatsApp. No requiere servidor, base de datos ni servicios de pago.
+Sitio web estático de Luis Barber. Incluye galería de cortes, precios, reservas por WhatsApp y una agenda de Google Calendar configurable. El panel privado de clientes está en `admin-gmail/` y no se publica en GitHub Pages.
 
 ## Publicar gratis con GitHub Pages
 
@@ -23,7 +23,8 @@ El primer despliegue puede tardar unos minutos. Si falla, revisa el detalle de l
 ## Revisar antes de publicar
 
 - El contenido publicado y las imágenes del sitio serán visibles para cualquiera en internet. Publica únicamente fotos para las que tengas autorización, especialmente retratos de clientes y menores.
-- La agenda prepara una solicitud y la abre en WhatsApp; no guarda reservas ni confirma disponibilidad automáticamente.
+- Las reservas directas se completan en Google Calendar cuando se configura `CALENDAR_BOOKING_URL` en `app.js`. Las solicitudes de WhatsApp requieren confirmación manual de Luis.
+- El panel de clientes requiere instalación y autorización en la cuenta de Google de Luis; consulta `admin-gmail/LEEME.md`. No se enlaza desde la web pública.
 - El teléfono y los precios se configuran en `app.js`. La galería y las rutas de sus imágenes se configuran en `gallery-data.js`.
 - GitHub Pages publica las imágenes web optimizadas de `img/`; las fotos originales de `images/` se mantienen fuera del repositorio y del sitio.
 - Las fuentes y PhotoSwipe se cargan desde servicios externos (Google Fonts y jsDelivr), por lo que algunas funciones visuales requieren conexión a internet.
