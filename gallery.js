@@ -3,7 +3,18 @@ import PhotoSwipeLightbox from 'https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/di
 
 const LABELS = { todos: 'Todos', fade: 'Fade', texturizado: 'Texturizado', crop: 'Crop', ninos: 'Niños', trenzas: 'Trenzas y largo' };
 const PAGE = 12;
-const ALL = window.GALLERY || [];
+// Orden: la foto destacada siempre primero; el resto se mezcla en cada visita.
+const FEATURED = 'img/galeria/corte-11.webp';
+const ALL = (() => {
+  const all = window.GALLERY || [];
+  const first = all.filter((p) => p.src === FEATURED);
+  const rest = all.filter((p) => p.src !== FEATURED);
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+  return first.concat(rest);
+})();
 
 const grid = document.getElementById('gallery');
 const filters = document.getElementById('filters');
